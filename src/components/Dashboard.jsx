@@ -1,27 +1,48 @@
 import React from 'react';
 import proximasCitasIcon from '../assets/proximasCitasIcon.svg';
-import Notificacion from '../assets/notificacion.svg';
-import Aprobado from '../assets/aprobado.svg';
-const PatientPortal = () => {
+import Notificacion from '../assets/Notificacion.svg';
+import Aprobado from '../assets/Aprobado.svg';
+
+const PatientPortal = ({ userData, onLogout }) => {
+  // Si no hay userData, usar valores por defecto
+  const user = userData || {
+    nombre: 'alejandro',
+    apellido: 'caballero',
+    email: 'soyjacv@gmail.com',
+    dni: '31604801',
+    nombreCompleto: 'alejandro caballero'
+  };
+
   return (
-    <div className="min-h-screen bg-gradient-to-b from-blue-50 to-gray-50 p-4 md:p-8">
+    <div className="min-h-screen bg-gradient-to-b from-blue-300 to-gray-50 p-4 md:p-8">
       <div className="max-w-6xl mx-auto">
         
         {/* Header principal */}
         <header className="mb-8">
-          <h1 className="text-3xl md:text-4xl font-bold text-blue-900 mb-2">
-            Portal del Paciente
-          </h1>
-          <p className="text-lg text-gray-600">
-            Bienvenido/a
-          </p>
+          <div className="flex justify-between items-center">
+            <div>
+              <h1 className="text-3xl md:text-4xl font-bold text-gray-800 mb-2">
+                Portal del Paciente
+              </h1>
+              <p className="text-lg text-gray-600">
+                Bienvenido/a
+              </p>
+            </div>
+            {/* Botón de logout - agregado */}
+            <button
+              onClick={onLogout}
+              className="bg-blue-400 hover:bg-blue-500 text-white font-semibold py-2 px-4 rounded-lg transition duration-200"
+            >
+              Cerrar Sesión
+            </button>
+          </div>
           <div className="h-px bg-gray-300 my-4"></div>
         </header>
 
         {/* Saludo personalizado */}
         <div className="bg-white rounded-xl shadow-lg p-6 mb-8">
-          <h2 className="text-2xl font-semibold text-gray-800 mb-4">
-            ¡Hola, <span className="text-blue-900">alejandro caballero</span>!
+          <h2 className="text-2xl font-semibold text-gray-800 mb-4">{/* Saludo personalizado, supongo que esta llamando a la funcion */}
+            ¡Hola, <span className="text-gray-800">{user.nombreCompleto.toLowerCase()}</span>!
           </h2>
           <p className="text-gray-600">
             Desde aquí puede gestionar sus citas médicas y consultar su información.
@@ -50,7 +71,7 @@ const PatientPortal = () => {
                     Nombre Completo
                   </div>
                   <div className="text-lg font-medium text-gray-800 bg-blue-50 p-3 rounded-lg border border-blue-100">
-                    alejandro caballero
+                    {user.nombreCompleto} {/* Mostrar el nombre completo, llama a la funcion */}
                   </div>
                 </div>
                 
@@ -60,18 +81,20 @@ const PatientPortal = () => {
                     Correo Electrónico
                   </div>
                   <div className="text-lg font-medium text-gray-800 bg-blue-50 p-3 rounded-lg border border-blue-100">
-                    soyjacv@gmail.com
+                    {user.email}{/* Mostrar email, llama a la funcion */}
+                  </div>
+                </div>
+                
+                {/* DNI */}
+                <div>
+                  <div className="text-sm font-semibold text-gray-500 mb-2 p-3">
+                    DNI
+                  </div>
+                  <div className="text-lg font-medium text-gray-800 bg-blue-50 p-3 rounded-lg border border-blue-100">
+                    {user.dni}{/* Mostrar Cedula, llama a la funcion */}
                   </div>
                 </div>
               </div>
-              <div>
-              <div className="text-sm font-semibold text-gray-500 mb-2 p-3">
-                DNI
-              </div>
-              <div className="text-lg font-medium text-gray-800 bg-blue-50 p-3 rounded-lg border border-blue-100">
-                31604801
-              </div>
-            </div>
             </div>
           </div>
 
@@ -79,14 +102,14 @@ const PatientPortal = () => {
           <div className="space-y-8">
             
             {/* Sección de citas */}
-            <div className="bg-blue-900 rounded-xl shadow-lg p-6 text-white">
+            <div className="bg-gradient-to-b from-blue-400 to-gray-100 rounded-xl shadow-lg p-6 text-white">
               <h3 className="text-xl font-bold mb-4">
                 ¿Necesita una cita médica?
               </h3>
               <p className="mb-6 opacity-90">
                 Agende su consulta de manera rápida y sencilla
               </p>
-              <button className="bg-white text-blue-800 hover:bg-blue-50 font-semibold py-3 px-6 rounded-lg transition duration-200">
+              <button className="bg-white text-blue-400 hover:bg-blue-50 font-semibold py-3 px-6 rounded-lg transition duration-200">
                 Agendar Nueva Cita
               </button>
             </div>
@@ -113,7 +136,7 @@ const PatientPortal = () => {
                 {/* Botón 2 - Citas Completadas */}
                 <button className="bg-green-100 hover:bg-green-200 text-green-700 font-semibold py-4 px-4 rounded-lg transition duration-200 flex flex-col items-center justify-center group">
                   <div className="w-12 h-12 flex items-center justify-center mb-2">
-                     <img 
+                    <img 
                       src={Aprobado} 
                       alt="Citas Completadas" 
                       className="w-10 h-10 object-contain"
@@ -125,12 +148,12 @@ const PatientPortal = () => {
                 {/* Botón 3 - Notificaciones */}
                 <button className="bg-yellow-100 hover:bg-yellow-200 text-yellow-700 font-semibold py-4 px-4 rounded-lg transition duration-200 flex flex-col items-center justify-center group">
                   <div className="w-12 h-12 flex items-center justify-center mb-2">
-                     <img 
+                  </div>
+                  <img 
                       src={Notificacion} 
-                      alt="Notificaciones" 
+                      alt="Citas Completadas" 
                       className="w-10 h-10 object-contain"
                     />
-                  </div>
                   <span>Notificaciones</span>
                 </button>
               </div>
